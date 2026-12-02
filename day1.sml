@@ -2,7 +2,8 @@ structure Day1 =
 struct
   open Common
 
-  fun run_common input compare_op = let
+  fun run_common input_strings compare_op = let
+    val input = List.mapPartial Int.fromString input_strings
     fun addCounts table [] = ()
       | addCounts table (x::xs) = (
         case HashTable.find table x of
