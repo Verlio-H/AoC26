@@ -20,26 +20,28 @@ struct
 
   fun run1 input =
     let
-      fun scan width height check n acc (x, y) =
+      fun scan_func width height check n acc (x, y) =
         if n + y >= height orelse n + x >= width then acc
         else
           let 
+            val scan = scan_func width height check
             val c0 = check (x, y)
             val new_acc = acc + check (n + x, y) * check (x, n + y) * check (n + x, n + y)
           in
             if c0 = 0 then acc
-            else scan width height check (n + 1) new_acc (x, y)
+            else scan (n + 1) new_acc (x, y)
           end
     in
-      run_common input scan
+      run_common input scan_func
     end
 
   fun run2 input =
     let
-      fun scan width height check n acc (x, y) =
+      fun scan_func width height check n acc (x, y) =
         if n + y >= height orelse n + x >= width then acc
         else
           let 
+            val scan = scan_func width height check
             val c_tl = check (x, y)
             fun helper m acc =
               let
@@ -47,18 +49,17 @@ struct
                 val bl = (x + m, y + n)
                 val br = (x + n + m, y + n - m)
               in
-                if m > n orelse #2 tr < 0 orelse #1 bl >= width orelse #1 br >= width orelse #2 br >= height then acc
-                else
-                  helper (m + 1) (acc + check tr * check bl * check br)
+                if m > n orelse #2 tr < 0 orelse Int.max(#1 bl, #1 br) >= width orelse #2 br >= height then acc
+                else helper (m + 1) (acc + check tr * check bl * check br)
               end
              (* x + m = 0 -> m = ~x *)
              (* y + n - m = height - 1 -> m = y + n - height + 1 *)
              val minm = Int.max (~x, y + n - height + 1)
           in
             if c_tl = 0 then acc
-            else scan width height check (n + 1) (helper (Int.max (minm, ~n + 1)) acc) (x, y)
+            else scan (n + 1) (helper (Int.max (minm, ~n + 1)) acc) (x, y)
           end
     in
-      run_common input scan
+      run_common input scan_func
     end
 end
