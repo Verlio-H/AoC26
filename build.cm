@@ -4,7 +4,8 @@ is
   $/basis.cm
   $/smlnj-lib.cm
   common.sml
-  main.sml
   day1.sml
   day2.sml
   day3.sml
+  day4.sml
+  main.sml

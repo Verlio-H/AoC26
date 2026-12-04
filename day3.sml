@@ -7,7 +7,6 @@ struct
   fun run_common [] _ = ERROR "Empty input"
     | run_common input scan_func =
     let
-      val strip_lf = String.translate (fn #"\n" => "" | #"\r" => "" | c => str c)
       val arr = Array.fromList (List.map strip_lf input)
       val width = String.size (strip_lf (Array.sub (arr, 0)))
       val height = Array.length arr
