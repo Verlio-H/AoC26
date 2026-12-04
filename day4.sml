@@ -3,7 +3,6 @@ struct
   open Common
   structure DArray = DynamicArray
 
-  fun eq_or_ques a b = a = b orelse b = #"?" orelse a = #"?"
   fun push vec x = DArray.update (vec, DArray.bound vec + 1, x)
   fun next vec i = (i + 1) mod (DArray.bound vec + 1)
   fun search _ _ [] = true
@@ -16,7 +15,7 @@ struct
     ) else false
   fun search_parent _ [] = true
     | search_parent vec (x::rest) =
-    if DArray.bound vec >= 0 andalso eq_or_ques x (DArray.sub (vec, 0)) andalso search vec 0 (x::rest) then true
+    if DArray.bound vec >= 0 andalso search vec 0 (x::rest) then true
     else (push vec x; search_parent vec rest)
   fun eval_str (str, acc) =
     let val vec = DArray.array (String.size str, #"?")
