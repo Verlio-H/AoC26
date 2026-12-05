@@ -23,6 +23,7 @@ struct
            | 2 => (Day2.run1, Day2.run2)
            | 3 => (Day3.run1, Day3.run2)
            | 4 => (Day4.run1, Day4.run2)
+           | 5 => (Day5.run1, Day5.run2)
            | _ => (invalid, invalid)
     in
       (#1 funcs input, #2 funcs input)

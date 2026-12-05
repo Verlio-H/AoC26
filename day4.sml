@@ -1,7 +1,6 @@
 structure Day4 =
 struct
   open Common
-  structure DArray = DynamicArray
 
   fun push vec x = DArray.update (vec, DArray.bound vec + 1, x)
   fun next vec i = (i + 1) mod (DArray.bound vec + 1)
